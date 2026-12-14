@@ -23,8 +23,8 @@ a{color:var(--teal)}
 .logo i{background:var(--green);color:#fff;border-radius:999px;padding:6px 11px;font-style:normal}
 .top a.n{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:13px}
 .top a.n:hover{background:#eaf4f1}
-.hero{position:relative;height:330px;background:#0f4a3c url(photo.jpg) right center/auto 100% no-repeat;color:#fff}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f4a3c 34%,rgba(15,74,60,.85) 46%,rgba(15,74,60,0) 70%)}
+.hero{position:relative;height:330px;background:#0f4a3c url(PHOTO) center 40%/cover no-repeat;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,74,60,.94) 30%,rgba(15,74,60,.8) 55%,rgba(15,74,60,.45))}
 .hero>div{position:relative;padding:36px 48px;max-width:640px}
 .hero h1{font-size:34px;line-height:1.18;margin-bottom:12px}
 .hero p{max-width:470px;margin-bottom:20px}
@@ -239,7 +239,7 @@ V.availability=()=>{
 function home(){
   const ic={inventory:'▣',alerts:'◔',demand:'▥',restocking:'↻',transfers:'⇄',expiry:'▦',monitoring:'▤',offline:'⌁',sms:'✉',availability:'◉'};
   return `<header class="top"><a class="logo" href="#home"><i>N/S</i><span>NEVER<br>SHORT-DOSED</span></a>${['inventory','alerts','demand','restocking','transfers','expiry','monitoring'].map(k=>`<a class="n" href="#${k}">${PAGES.find(p=>p[0]===k)[1]}</a>`).join('')}<span class="pill sim">Demo · simulated data</span></header>
-  <div class="hero"><div><h1>Ensuring Continuous Access to Essential Medicines at Community Clinics</h1><p>A proposed digital system for shared stock visibility, demand-based restocking and coordinated supply across community clinics.</p><a class="btn" href="#overview">Go to Dashboard →</a><a class="btn ghost" href="#inventory">Explore Features</a></div></div>
+  <div class="hero"><div><h1>Ensuring Continuous Access to Essential Medicines at Community Clinics</h1><p>A proposed digital system for shared stock visibility, demand-based restocking and coordinated supply across community clinics.</p><a class="btn" href="#overview">Go to Dashboard →</a><a class="btn ghost" href="#inventory">Explore Features</a></div><small>Illustrative image, not a pilot site</small></div>
   <div class="feats"><div>Shared Stock Tracking</div><div>Early Shortage Alerts</div><div>Demand-based Restocking</div><div>Coordinated Supply Across Clinics</div></div>
   <div class="sec"><h2>Explore the System</h2><div class="mods">${PAGES.slice(1).map(([k,l])=>`<a href="#${k}"><b aria-hidden="true">${ic[k]}</b>${l.replace(' mode','')}</a>`).join('')}</div>
   <p class="note" style="margin-top:14px">Student public health project. Not a government service and not connected to DHIS2, eLMIS or any live record. ${SHOT?'':btn('Reset demo data','reset','','sm ghost')}</p></div>`;

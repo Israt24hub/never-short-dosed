@@ -7,6 +7,6 @@ A student public health project: a demonstration of a medicine stock system for 
 - Open `index.html` in a browser to run it, online or offline.
 - Entries are saved only in your own browser. "Reset demo data" is at the bottom of the homepage.
 - To edit: change `src/app.src.html`, then run `python3 src/build.py`.
-- Optional header photo: add `photo.jpg` next to `index.html` (use only a photo you have permission to publish).
+- Header photo: `src/photo.jpg`, an illustrative image, not a pilot site.
 
 Font: Inter, SIL Open Font License (see `src/fonts/LICENSE`).
