@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Short-Dosed: demo</title>
+<meta name="robots" content="noindex">
+<style>
+/*FONTS*/
+:root{--teal:#0a7c84;--green:#14664f;--navy:#163450;--ink:#14283a;--mut:#5d6f7e;--line:#dde6ec;--bg:#f5f8fa;--card:#fff;--red:#c0392b;--amber:#b86e00;--ok:#1d7a4f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.4}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--teal)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{padding:3px 10px;font-size:12px}
+:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* home */
+.top{display:flex;align-items:center;gap:4px;background:#fff;padding:10px 32px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--green);line-height:1.1;margin-right:auto;text-decoration:none;font-size:14px}
+.logo i{background:var(--green);color:#fff;border-radius:999px;padding:6px 11px;font-style:normal}
+.top a.n{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:13px}
+.top a.n:hover{background:#eaf4f1}
+.hero{position:relative;height:330px;background:#0f4a3c url(photo.jpg) right center/auto 100% no-repeat;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f4a3c 34%,rgba(15,74,60,.85) 46%,rgba(15,74,60,0) 70%)}
+.hero>div{position:relative;padding:36px 48px;max-width:640px}
+.hero h1{font-size:34px;line-height:1.18;margin-bottom:12px}
+.hero p{max-width:470px;margin-bottom:20px}
+.hero .btn{background:#1f8a62}.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff;margin-left:10px}
+.hero small{position:absolute;right:10px;top:8px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:4px;font-size:10px}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin:-26px 80px 0;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(10,40,30,.12)}
+.feats div{background:#fff;padding:14px 16px;font-weight:600;font-size:13px;text-align:center}
+.sec{padding:20px 48px}
+.sec h2{font-size:21px;margin-bottom:12px}
+.mods{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+.mods a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 4px;text-align:center;color:var(--ink);text-decoration:none;font-weight:600;font-size:12px}
+.mods a b{display:block;color:var(--green);font-size:18px;margin-bottom:4px}
+.note{font-size:12px;color:var(--mut)}
+/* app */
+.app{display:grid;grid-template-columns:196px minmax(0,1fr);min-height:100vh}
+nav.side{background:var(--navy);color:#cfdbe6;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+nav.side .brand{color:#fff;font-weight:700;font-size:21px;padding:0 10px 14px;text-decoration:none;line-height:1.1}
+nav.side .brand small{display:block;font-size:10px;letter-spacing:.04em;color:#9fc9d6}
+nav.side a.i{color:inherit;text-decoration:none;padding:7px 12px;border-radius:7px}
+nav.side a.i.on{background:var(--teal);color:#fff;font-weight:600}
+nav.side .foot{margin-top:auto;font-size:10px;padding:8px 10px;color:#93a9bb}
+main{padding:18px 26px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1.t{font-size:25px}
+.sub{color:var(--mut)}
+.pills{display:flex;gap:8px;align-items:center}
+.pill{background:#e7f2f6;color:var(--teal);border-radius:8px;padding:5px 12px;font-weight:600;font-size:12px;white-space:nowrap}
+.pill.sim{background:#fff3da;color:#7a4b00}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 16px}
+.kpi span{color:var(--mut);font-size:12px}
+.kpi b{display:block;font-size:24px;color:var(--teal);line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px;min-width:0}
+.card h3{font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#eaf3f9;text-align:left;font-size:12px;padding:6px 8px;white-space:nowrap}
+td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.s{font-weight:600;white-space:nowrap}
+.s.Critical,.s.Out,.s.Expired,.s.Attention{color:var(--red)}
+.s.Low,.s.Early,.s.Review,.s.Pending{color:var(--amber)}
+.s.Normal,.s.Received,.s.Submitted{color:var(--ok)}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+ul.chk{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;color:var(--mut);font-size:13px}
+ul.chk li:before{content:"• "}
+.act{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+label{font-size:12px;color:var(--mut);display:block}
+select,input[type=number]{border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:#fff;min-width:110px}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bar{display:grid;grid-template-columns:118px 1fr 34px;gap:8px;align-items:center;font-size:12px}
+.bar .tr{position:relative;background:#edf2f5;height:14px;border-radius:4px}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--teal)}
+.bar .tr em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--red)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:4px}
+.cols div{flex:1;text-align:center;font-size:11px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cols i{display:block;background:var(--teal);border-radius:4px 4px 0 0}
+.cols .spike i{background:var(--amber)}
+#toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;display:none;max-width:340px;z-index:9}
+@media (max-width:980px){.two{grid-template-columns:1fr}.mods{grid-template-columns:repeat(5,minmax(0,1fr))}.feats{grid-template-columns:1fr 1fr;margin:-20px 16px 0}}
+.mods a{overflow:hidden}
+@media (max-width:520px){.mods{grid-template-columns:repeat(3,minmax(0,1fr))}.feats{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}nav.side{flex-direction:row;overflow-x:auto;padding:8px}nav.side .brand,nav.side .foot{display:none}nav.side a.i{white-space:nowrap}main{padding:14px}.head{flex-direction:column}.hero{height:auto;background-size:cover}.hero:before{background:rgba(15,74,60,.82)}.hero>div{padding:28px 20px 44px}.sec{padding:16px}.top{padding:10px 16px}ul.chk{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const SHOT = location.search.includes('shot');
+const DEMO_DATE = new Date(Date.UTC(2026,11,14));
+const BUFFER = 15, REVIEW = 30, KEY = 'nsd-demo-v1';
+const MED = {para:'Paracetamol 500 mg', ors:'ORS sachets', zinc:'Zinc 20 mg', metf:'Metformin 500 mg'};
+const PAGES = [['overview','Overview'],['inventory','Inventory'],['alerts','Alerts'],['demand','Demand'],['restocking','Restocking'],['transfers','Transfers'],['expiry','Expiry'],['monitoring','Monitoring'],['offline','Offline mode'],['sms','SMS'],['availability','Availability']];
+
+function seed(){
+  const r=(c,m,stock,use,lead,batch,exp)=>({c,m,stock,use,lead,batch,exp});
+  return {
+    stock:[
+      r('A','para',1200,40,7,'PCT-031','15 Jun 2027'), r('A','ors',40,10,7,'ORS-014','10 Sep 2027'), r('A','zinc',180,12,7,'ZNC-028','02 Aug 2027'), r('A','metf',300,6,10),
+      r('B','para',120,10.9,12), r('B','ors',220,4,7), r('B','zinc',200,5,7),
+      r('C','para',150,5,10), r('C','zinc',37,4.6,7), r('C','metf',210,9,10),
+      r('D','para',600,12,10), r('D','ors',90,3,7),
+      r('E','para',500,10,10), r('E','ors',60,2,7)],
+    req:{},
+    transfers:[{from:'B',to:'A',m:'ors',q:100,stage:'Proposed'},{from:'D',to:'C',m:'para',q:200,stage:'Approved'},{from:'E',to:'B',m:'ors',q:80,stage:'Received'}],
+    updates:14, reviewed:{}, offline:false, queue:[], expiryDone:{},
+    sms:[{who:'Clinic officer',why:'Critical stock',st:'Draft',consent:'N/A'},{who:'Upazila officer',why:'Delayed delivery',st:'Sent',consent:'N/A'},{who:'Patient (optional)',why:'Follow-up reminder',st:'Draft',consent:'Required'}]
+  };
+}
+let S;
+try{ S = !SHOT && JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(!S || !S.stock) S = seed();
+if(SHOT && location.hash==='#offline'){ S.offline=true; S.queue=[{t:'09:20',c:'A',m:'ors',k:'Dispensed',q:12},{t:'10:05',c:'A',m:'para',k:'Received',q:100},{t:'11:10',c:'A',m:'metf',k:'Adjustment (−)',q:5}]; }
+const save=()=>{ if(SHOT) return; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} };
+
+const item=(c,m)=>S.stock.find(x=>x.c===c&&x.m===m);
+const days=x=>x.stock<=0?0:Math.max(1,Math.floor(x.stock/x.use+1e-9));
+const band=d=>d===0?'Out':d<=7?'Critical':d<=14?'Low':d<=30?'Early warning':'Normal';
+const cls=s=>s.split(' ')[0];
+const threshold=x=>x.lead+BUFFER;
+const isAlert=x=>days(x)<=threshold(x);
+const atRisk=x=>days(x)<x.lead;
+const reorder=x=>Math.round(x.use*threshold(x));
+const maxLevel=x=>Math.round(x.use*(x.lead+REVIEW+BUFFER));
+const incoming=x=>S.transfers.filter(t=>t.stage==='Dispatched'&&t.to===x.c&&t.m===x.m).reduce((n,t)=>n+t.q,0);
+const orderQty=x=>Math.max(0,maxLevel(x)-x.stock-incoming(x));
+const alerts=()=>S.stock.filter(isAlert).sort((a,b)=>days(a)-days(b));
+const st=s=>`<span class="s ${cls(s)}">${s}</span>`;
+const id=x=>x.c+'-'+x.m;
+const num=n=>n.toLocaleString('en-US');
+const table=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">Nothing to show.</td></tr>`}</tbody></table></div>`;
+const kpis=a=>`<div class="kpis">${a.map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+const card=(t,b)=>`<section class="card"><h3>${t}</h3>${b}</section>`;
+const checks=a=>`<ul class="chk">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const btn=(label,act,arg='',c='')=>`<button class="btn ${c}" data-act="${act}" data-arg="${arg}">${label}</button>`;
+const sel=(idn,opts,val)=>`<select id="${idn}">${opts.map(([v,l])=>`<option value="${v}"${v===val?' selected':''}>${l}</option>`).join('')}</select>`;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500);}
+
+function coverBars(rows){
+  const cap=60;
+  return `<div class="bars">${rows.map(x=>`<div class="bar"><span>Clinic ${x.c} · ${x.m==='para'?'Paracet.':x.m==='metf'?'Metformin':x.m==='zinc'?'Zinc':'ORS'}</span><span class="tr"><i style="width:${Math.min(100,days(x)/cap*100)}%;background:${days(x)<=7?'var(--red)':isAlert(x)?'var(--amber)':'var(--teal)'}"></i><em style="left:${threshold(x)/cap*100}%;background:var(--ink)"></em></span><b>${days(x)}d</b></div>`).join('')}</div><p class="note">Days of cover. Black mark: alert threshold (delivery lead time + ${BUFFER}-day buffer).</p>`;
+}
+
+const DEMAND=[['Jun',285,''],['Jul',300,''],['Aug',270,''],['Sep',330,'Spike'],['Oct',300,''],['Nov',315,'']];
+const EXPIRY=[{m:'ors',b:'ORS-009',c:'A',d:[2026,10,30],q:15},{m:'ors',b:'ORS-015',c:'A',d:[2027,0,21],q:25},{m:'para',b:'PCT-055',c:'C',d:[2027,1,15],q:120},{m:'zinc',b:'ZNC-031',c:'B',d:[2027,2,8],q:80}];
+const left=e=>Math.round((Date.UTC(...e.d)-DEMO_DATE)/864e5);
+const dstr=e=>new Date(Date.UTC(...e.d)).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+
+const V={};
+V.overview=()=>{
+  const a=alerts(), open=S.transfers.filter(t=>t.stage!=='Received').length;
+  return ['Shared dashboard','Stock position across five demo clinics','Clinic + Supervisor',
+  kpis([['Clinics reporting','4 / 5'],['Low-stock alerts',a.length],['Requests awaiting approval',Object.values(S.req).filter(r=>r==='Awaiting approval').length],['Open transfers',open]])+
+  `<div class="two">${card('Most urgent stock',table(['Clinic','Medicine','Days of cover','Status'],a.slice(0,5).map(x=>[`Clinic ${x.c}`,MED[x.m],days(x),st(band(days(x)))])))}
+  ${card('Action queue',`<ol style="padding-left:18px;line-height:2"><li>Verify the physical count</li><li>Check deliveries on the way</li><li><a href="#alerts">Review alerts</a></li><li><a href="#restocking">Approve requests</a> or <a href="#transfers">transfers</a></li><li>Confirm receipt to close</li></ol>`)}</div>
+  <div class="two">${card('Published data: medicine in stock at community clinics, 2022',
+    `<div class="bars">${[['Paracetamol',98.2],['Amoxicillin',95.8],['Iron–folic acid',81.4],['Zinc',79.8]].map(([n,v])=>`<div class="bar" style="grid-template-columns:110px 1fr 44px"><span>${n}</span><span class="tr"><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('')}</div><p class="note" style="margin-top:6px">% of clinics with stock on the survey day. <a href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-niport/2024/12/35d8a1bd750b4b54a8100a5e4e679a11.pdf" target="_blank" rel="noopener">Bangladesh Health Facility Survey 2022</a>, Table 3.8.3. Predates the 2024 funding break.</p>`)}
+  ${card('Published data: supply today',`<p><b style="font-size:22px;color:var(--teal)">14,467</b> community clinics</p><p><b style="font-size:22px;color:var(--teal)">22</b> free medicine types, with no antibiotics <a href="https://www.bssnews.net/news/308417" target="_blank" rel="noopener">(BSS, Sep 2025)</a></p><p>The programme that funded clinic medicines <b>ended in June 2024</b> <a href="https://www.thedailystar.net/node/3966946" target="_blank" rel="noopener">(Daily Star)</a></p>`)}</div>`];
+};
+V.inventory=()=>{
+  const rows=S.stock.filter(x=>x.c==='A'&&x.batch);
+  return ['Digital Medicine Inventory','The daily working page for clinic staff (Clinic A)','Clinic',
+  kpis([['Medicine types supplied nationally',22],['Stock updates today',S.updates],['Items to review',S.stock.filter(x=>x.c==='A'&&isAlert(x)).length],['Full zinc courses in stock',Math.floor(item('A','zinc').stock/10)]])+
+  card('Clinic records',table(['Medicine','Usable units','Batch','Expiry','Days of cover','Full courses','Status'],rows.map(x=>[MED[x.m],num(x.stock),x.batch,x.exp,days(x),x.m==='zinc'?Math.floor(x.stock/10)+' × 10 tablets':'—',st(band(days(x)))])))+
+  card('Record a stock movement'+(S.offline?' (offline: will queue)':''),
+  `<div class="act"><label>Medicine${sel('mMed',[['ors',MED.ors],['para',MED.para],['zinc',MED.zinc]],'ors')}</label><label>Movement${sel('mKind',[['Dispensed','Dispensed'],['Received','Received']],'Dispensed')}</label><label>Quantity<input id="mQty" type="number" min="1" step="1" value="12"></label>${btn('Save stock entry','move')}</div><p class="note" style="margin-top:8px">A full zinc course is 10 tablets for a child aged 6 months or older. Dosing is decided by clinical staff.</p>`)];
+};
+V.alerts=()=>{
+  const a=alerts();
+  return ['Low-Stock Alerts','Identify shortages before the shelf becomes empty','Clinic + Supervisor',
+  kpis([['Critical alerts',a.filter(x=>days(x)<=7).length],['Needs attention',a.filter(x=>days(x)>7).length],['May run out before delivery',a.filter(atRisk).length],['Reviewed today',Object.keys(S.reviewed).length]])+
+  `<div class="two">${card('Active alerts',table(['Clinic','Medicine','Days','Stock status','Delivery risk','Action'],a.map(x=>[x.c,MED[x.m],days(x),st(band(days(x))),atRisk(x)?st('Critical').replace('Critical</','Yes</'):'No',btn(S.reviewed[id(x)]?'Reviewed ✓':'Review','review',id(x),'sm ghost')])))}${card('Cover against threshold',coverBars(a))}</div>`+
+  card('Alert levels (illustrative, not a national standard)',`<div class="act"><div style="font-size:13px">&gt;30 days <b class="s Normal">Normal</b> · 15–30 <b class="s Early">Early warning</b> · 8–14 <b class="s Low">Low</b> · 1–7 <b class="s Critical">Critical</b> · 0 <b class="s Out">Out of stock</b><br><span class="note">An alert is raised at delivery lead time + safety buffer, set per clinic and medicine.</span></div><a class="btn" href="#restocking">Open replenishment request</a></div>`)];
+};
+V.demand=()=>{
+  const total=DEMAND.reduce((s,d)=>s+d[1],0), avg=total/180;
+  return ['Demand Estimation','Estimate future needs from actual medicine usage','Supervisor',
+  kpis([['Reporting months',6],['Average use per day',Math.round(avg)],['Expected 30-day use',Math.round(avg*30)],['Method','Average']])+
+  `<div class="two">${card('Clinic A · ORS sachets used per month',`<div class="cols">${DEMAND.map(([m,u,e])=>`<div class="${e?'spike':''}"><b>${u}</b><i style="height:${u/340*100}%"></i>${m}${e?' ▲':''}</div>`).join('')}</div>`)}${card('Monthly record',table(['Month','Used','Exception'],DEMAND.slice(3).map(d=>[d[0],d[1],d[2]||'None'])))}</div>`+
+  card('Estimate settings',checks(['Clinic A · ORS sachets','Recent consumption average','Check for days out of stock before using','Pilot estimate, not a clinical prediction'])+`<div class="act" style="margin-top:8px"><span id="est" class="note"></span>${btn('Calculate estimated need','estimate')}</div>`)];
+};
+V.restocking=()=>{
+  const rows=alerts();
+  const x=item('A','ors');
+  return ['Smart Restocking','Turn stock information into a reviewable supply request','Clinic + Supervisor',
+  kpis([['Suggested requests',rows.filter(r=>!S.req[id(r)]).length],['Awaiting approval',Object.values(S.req).filter(r=>r==='Awaiting approval').length],['Approved, to deliver',Object.values(S.req).filter(r=>r==='Approved').length]])+
+  card('Supply requests',table(['Clinic','Medicine','On hand','Order quantity','Lead time','Stage','Action'],rows.map(r=>{const s=S.req[id(r)]||'Draft';return [r.c,MED[r.m],num(r.stock),`<b>${num(orderQty(r))}</b>`,r.lead+' days',st(s),s==='Draft'?btn('Submit for approval','req',id(r),'sm'):s==='Awaiting approval'?btn('Approve','req',id(r),'sm'):btn('Confirm delivery','req',id(r),'sm ghost')];})))+
+  card('How the quantity is calculated (team assumptions)',`<p><b>Order = maximum level − stock on hand − stock already on the way.</b> Maximum level = daily use × (lead time + ${REVIEW}-day review + ${BUFFER}-day buffer).</p><p class="note" style="margin-top:4px">Clinic A ORS now: ${x.use} × (${x.lead} + ${REVIEW} + ${BUFFER}) = ${maxLevel(x)}; minus ${x.stock} on hand${incoming(x)?' and '+incoming(x)+' on the way':''} = <b>${orderQty(x)}</b>. Reorder level: ${reorder(x)}. A supervisor verifies the count before dispatch.</p>`)];
+};
+V.transfers=()=>{
+  const n=s=>S.transfers.filter(t=>t.stage===s).length;
+  return ['Medicine Transfer','Match shortage clinics with verified nearby surplus','Supervisor + Store',
+  kpis([['Proposed',n('Proposed')],['Approved',n('Approved')],['In transit',n('Dispatched')],['Received',n('Received')]])+
+  card('Transfers',table(['From','To','Medicine','Quantity','Source keeps','Stage','Action'],S.transfers.map((t,i)=>{const s=item(t.from,t.m);const keep=t.stage==='Received'||t.stage==='Dispatched'?s.stock:s.stock-t.q;return ['Clinic '+t.from,'Clinic '+t.to,MED[t.m],t.q,`${keep} (${Math.round(keep/s.use)} days)`,st(t.stage),t.stage==='Proposed'?btn('Request approval','tr',i,'sm'):t.stage==='Approved'?btn('Dispatch','tr',i,'sm'):t.stage==='Dispatched'?btn('Confirm receipt','tr',i,'sm'):'Closed'];})))+
+  card('Transfer safety check',checks(['Source stays at or above its reorder level','Receiving clinic confirms need','Batch, expiry and storage checked','Authorised transport arranged']))];
+};
+V.expiry=()=>{
+  const l=EXPIRY.map(left);
+  return ['Expiry Date Alerts','Keep medicine batches visible before they expire','Clinic + Store',
+  kpis([['Expiring within 30 days',l.filter(d=>d>=0&&d<=30).length],['Expiring in 31–60 days',l.filter(d=>d>30&&d<=60).length],['Expiring in 61–90 days',l.filter(d=>d>60&&d<=90).length],['Expired / blocked',l.filter(d=>d<0).length]])+
+  card('Batches (first expiry, first out) · as of 14 Dec 2026',table(['Medicine','Batch','Clinic','Expiry','Units','Days left','Action'],EXPIRY.map(e=>[MED[e.m],e.b,e.c,dstr(e),e.q,left(e)<0?st('Expired'):left(e),btn(S.expiryDone[e.b]?'Recorded ✓':left(e)<0?'Quarantine':'Review','exp',e.b,'sm ghost')])))+
+  card('Batch actions',checks(['Verify the printed expiry date','Use first expiry, first out','Quarantine expired products','Document approved redistribution']))];
+};
+V.monitoring=()=>{
+  const cs=['A','B','C','D','E'];
+  const low=c=>alerts().filter(x=>x.c===c).length;
+  return ['Central Monitoring','One supervisory view across multiple rural clinics','Upazila Officer',
+  kpis([['Clinics reporting','4 / 5'],['Clinics with low stock',cs.filter(low).length],['Open transfers',S.transfers.filter(t=>t.stage!=='Received').length],['Unreviewed alerts',alerts().filter(x=>!S.reviewed[id(x)]).length]])+
+  card('Clinics',table(['Clinic','Report','Medicines low','Last count','Requests','Status','Details'],cs.map(c=>{const rq=Object.keys(S.req).filter(k=>k[0]===c).length;return ['Clinic '+c,st(c==='C'?'Pending':'Submitted'),low(c),c==='C'?'Yesterday':'Today',rq,st(c==='C'?'Review':low(c)?'Attention':'Normal'),btn('Open','clinic',c,'sm ghost')];})))+
+  card('Clinic details',`<div id="detail">${checks(['Choose a clinic above to see its stock','Alerts and unverified records','District and upazila filters (planned)','Monthly performance summary (planned)'])}</div>`)];
+};
+V.offline=()=>['Offline Data Entry','Record stock even when internet service is interrupted','Clinic',
+  kpis([['Connection (simulated)',S.offline?'Offline':'Online'],['Saved on this device',S.queue.length],['Waiting to sync',S.queue.length]])+
+  card('Sync queue',table(['Time','Clinic','Medicine','Movement','Quantity','Sync'],S.queue.map(q=>[q.t,q.c,MED[q.m],q.k,q.q,st('Pending').replace('Pending</','Queued</')])))+
+  card('Offline mode',checks(['Entries are saved on the device','Unsynced status stays visible','Duplicate detection (planned)','Conflict resolution (planned)'])+`<div class="act" style="margin-top:10px">${btn(S.offline?'Reconnect':'Simulate lost connection','net','', 'ghost')}${btn('Sync queued entries','sync')}</div><p class="note" style="margin-top:6px">This demo simulates the connection to show the workflow. It is not an installable offline app.</p>`)];
+V.sms=()=>['SMS Notifications','Send targeted operational updates when needed','Supervisor',
+  kpis([['Drafts',S.sms.filter(m=>m.st==='Draft').length],['Marked sent',S.sms.filter(m=>m.st==='Sent').length],['Real messages sent',0]])+
+  card('Messages',table(['Recipient role','Trigger','Status','Consent','Action'],S.sms.map((m,i)=>[m.who,m.why,m.st==='Sent'?'Sent (simulated)':m.st,m.consent,m.st==='Draft'?btn(m.consent==='Required'?'Record consent and approve':'Approve','sms',i,'sm'):'—'])))+
+  card('Message preview',`<p>"Clinic A: ORS requires stock review."</p>`+checks(['Use minimal personal information','No patient diagnosis in alerts','Log failed delivery and retry','No SMS gateway is connected in this demo']))];
+V.availability=()=>{
+  const m=V.availability.med||'ors';
+  const seen={B:['Today','Local area','Contact'],D:['Yesterday','Nearby','Verify'],E:['3 days ago','Nearby','Recheck'],C:['Yesterday','Nearby','Verify']};
+  const rows=S.stock.filter(x=>x.m===m&&x.c!=='A'&&x.stock>0);
+  return ['Medicine Availability Checker','Find verified stock in authorised nearby facilities','Clinic + Supervisor',
+  kpis([['Clinics in search',5],['Matching stock',rows.length],['Stale reports',rows.filter(x=>x.c==='E').length]])+
+  card('Search',`<label>Medicine and strength${sel('aMed',Object.entries(MED),m)}</label>`)+
+  card('Results for Clinic A',table(['Clinic','Usable stock','Above reorder level','Last verified','Distance','Next step'],rows.map(x=>['Clinic '+x.c,x.stock,Math.max(0,x.stock-reorder(x)),seen[x.c][0],seen[x.c][1],`<a href="#transfers">${seen[x.c][2]}</a>`])))+
+  card('Search and validation',checks(['Confirm storage and expiry','Show last stock verification','Request permission to transfer','Only surplus above reorder level is offered']))];
+};
+
+function home(){
+  const ic={inventory:'▣',alerts:'◔',demand:'▥',restocking:'↻',transfers:'⇄',expiry:'▦',monitoring:'▤',offline:'⌁',sms:'✉',availability:'◉'};
+  return `<header class="top"><a class="logo" href="#home"><i>N/S</i><span>NEVER<br>SHORT-DOSED</span></a>${['inventory','alerts','demand','restocking','transfers','expiry','monitoring'].map(k=>`<a class="n" href="#${k}">${PAGES.find(p=>p[0]===k)[1]}</a>`).join('')}<span class="pill sim">Demo · simulated data</span></header>
+  <div class="hero"><div><h1>Ensuring Continuous Access to Essential Medicines at Community Clinics</h1><p>A proposed digital system for shared stock visibility, demand-based restocking and coordinated supply across community clinics.</p><a class="btn" href="#overview">Go to Dashboard →</a><a class="btn ghost" href="#inventory">Explore Features</a></div></div>
+  <div class="feats"><div>Shared Stock Tracking</div><div>Early Shortage Alerts</div><div>Demand-based Restocking</div><div>Coordinated Supply Across Clinics</div></div>
+  <div class="sec"><h2>Explore the System</h2><div class="mods">${PAGES.slice(1).map(([k,l])=>`<a href="#${k}"><b aria-hidden="true">${ic[k]}</b>${l.replace(' mode','')}</a>`).join('')}</div>
+  <p class="note" style="margin-top:14px">Student public health project. Not a government service and not connected to DHIS2, eLMIS or any live record. ${SHOT?'':btn('Reset demo data','reset','','sm ghost')}</p></div>`;
+}
+
+function render(){
+  const k=(location.hash||'#home').slice(1);
+  const root=document.getElementById('root');
+  if(!V[k]){ root.innerHTML=home(); return; }
+  const [title,sub,role,body]=V[k]();
+  root.innerHTML=`<div class="app"><nav class="side" aria-label="Pages"><a class="brand" href="#home">N / S<small>NEVER SHORT-DOSED</small></a>${PAGES.map(([p,l])=>`<a class="i${p===k?' on':''}" href="#${p}"${p===k?' aria-current="page"':''}>${l}</a>`).join('')}<div class="foot">DEMO / NO LIVE DATA</div></nav>
+  <main><div class="head"><div><h1 class="t">${title}</h1><p class="sub">${sub}</p></div><div class="pills"><span class="pill sim">Simulated data</span><span class="pill">${role}</span></div></div>${body}</main></div>`;
+}
+
+function apply(c,m,kind,q){ const x=item(c,m); if(!x) return; x.stock=Math.max(0,x.stock+(kind==='Received'?q:-q)); }
+const ACT={
+  move(){
+    const m=document.getElementById('mMed').value,k=document.getElementById('mKind').value,q=Number(document.getElementById('mQty').value);
+    if(!Number.isInteger(q)||q<1) return toast('Enter a whole quantity of 1 or more.');
+    const queued=S.queue.filter(e=>e.m===m&&e.c==='A').reduce((s,e)=>s+(e.k==='Received'?e.q:-e.q),0);
+    if(k==='Dispensed'&&q>item('A',m).stock+queued) return toast('That is more than the stock available.');
+    if(S.offline){ S.queue.push({t:new Date().toTimeString().slice(0,5),c:'A',m,k,q}); toast('Saved on this device. It will sync when reconnected.'); }
+    else{ apply('A',m,k,q); delete S.req['A-'+m]; toast('Stock entry saved.'); }
+    S.updates++;
+  },
+  review(a){ S.reviewed[a]=true; },
+  estimate(){ const e=document.getElementById('est'), x=item('A','ors'); e.textContent=`30-day need: ${x.use*30}. Reorder level: ${reorder(x)}. Maximum level: ${maxLevel(x)}.`; return 'keep'; },
+  req(a){
+    const s=S.req[a]||'Draft', [c,m]=a.split('-');
+    if(s==='Draft') S.req[a]='Awaiting approval';
+    else if(s==='Awaiting approval') S.req[a]='Approved';
+    else { const x=item(c,m), q=orderQty(x); x.stock+=q; delete S.req[a]; delete S.reviewed[a]; toast(`Delivery of ${q} confirmed for Clinic ${c}.`); }
+  },
+  tr(i){
+    const t=S.transfers[i], s=item(t.from,t.m);
+    if(t.stage!=='Dispatched' && s.stock-t.q<reorder(s)) return toast('Blocked: the source clinic would fall below its reorder level.');
+    if(t.stage==='Proposed') t.stage='Approved';
+    else if(t.stage==='Approved'){ t.stage='Dispatched'; s.stock-=t.q; }
+    else { t.stage='Received'; const d=item(t.to,t.m); if(d) d.stock+=t.q; toast('Receipt confirmed. Stock updated for both clinics.'); }
+  },
+  exp(b){ S.expiryDone[b]=true; },
+  clinic(c){ document.getElementById('detail').innerHTML=table(['Medicine','Stock','Days of cover','Status'],S.stock.filter(x=>x.c===c).map(x=>[MED[x.m],x.stock,days(x),st(band(days(x)))])); return 'keep'; },
+  net(){ S.offline=!S.offline; },
+  sync(){
+    if(S.offline) return toast('Still offline. Reconnect first.');
+    if(!S.queue.length) return toast('Nothing to sync.');
+    S.queue.forEach(e=>apply(e.c,e.m,e.k,e.q)); toast(`${S.queue.length} entries synced.`); S.queue=[];
+  },
+  sms(i){ S.sms[i].st='Sent'; if(S.sms[i].consent==='Required') S.sms[i].consent='Recorded'; toast('Marked as sent. No real SMS was sent.'); },
+  reset(){ S=seed(); toast('Demo data reset.'); }
+};
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(!b) return; const r=ACT[b.dataset.act](b.dataset.arg); save(); if(r!=='keep') render(); });
+document.addEventListener('change',e=>{ if(e.target.id==='aMed'){ V.availability.med=e.target.value; render(); } });
+addEventListener('hashchange',()=>{ render(); scrollTo(0,0); });
+render();
+</script>
+</body>
+</html>
