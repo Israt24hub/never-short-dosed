@@ -97,7 +97,7 @@ select,input[type=number]{border:1px solid var(--line);border-radius:7px;padding
 'use strict';
 const SHOT = location.search.includes('shot');
 const DEMO_DATE = new Date(Date.UTC(2026,11,14));
-const BUFFER = 15, REVIEW = 30, KEY = 'nsd-demo-v1';
+const BUFFER = 15, REVIEW = 30, KEY = 'nsd-demo-v2';
 const MED = {para:'Paracetamol 500 mg', ors:'ORS sachets', zinc:'Zinc 20 mg', metf:'Metformin 500 mg'};
 const PAGES = [['overview','Overview'],['inventory','Inventory'],['alerts','Alerts'],['demand','Demand'],['restocking','Restocking'],['transfers','Transfers'],['expiry','Expiry'],['monitoring','Monitoring'],['offline','Offline mode'],['sms','SMS'],['availability','Availability']];
 
@@ -105,13 +105,13 @@ function seed(){
   const r=(c,m,stock,use,lead,batch,exp)=>({c,m,stock,use,lead,batch,exp});
   return {
     stock:[
-      r('A','para',1200,40,7,'PCT-031','15 Jun 2027'), r('A','ors',40,10,7,'ORS-014','10 Sep 2027'), r('A','zinc',180,12,7,'ZNC-028','02 Aug 2027'), r('A','metf',300,6,10),
-      r('B','para',120,10.9,12), r('B','ors',220,4,7), r('B','zinc',200,5,7),
-      r('C','para',150,5,10), r('C','zinc',37,4.6,7), r('C','metf',210,9,10),
-      r('D','para',600,12,10), r('D','ors',90,3,7),
-      r('E','para',500,10,10), r('E','ors',60,2,7)],
+      r('A','para',4500,150,7,'PCT-031','15 Jun 2027'), r('A','ors',80,20,7,'ORS-014','10 Sep 2027'), r('A','zinc',180,12,7,'ZNC-028','02 Aug 2027'), r('A','metf',300,6,10),
+      r('B','para',1650,150,12), r('B','ors',660,12,7), r('B','zinc',200,5,7),
+      r('C','para',3600,120,10), r('C','zinc',37,4.6,7), r('C','metf',210,9,10),
+      r('D','para',7500,150,10), r('D','ors',300,10,7),
+      r('E','para',6750,135,10), r('E','ors',240,8,7)],
     req:{},
-    transfers:[{from:'B',to:'A',m:'ors',q:100,stage:'Proposed'},{from:'D',to:'C',m:'para',q:200,stage:'Approved'},{from:'E',to:'B',m:'ors',q:80,stage:'Received'}],
+    transfers:[{from:'B',to:'A',m:'ors',q:200,stage:'Proposed'},{from:'D',to:'C',m:'para',q:2000,stage:'Approved'},{from:'E',to:'B',m:'ors',q:200,stage:'Received'}],
     updates:14, reviewed:{}, offline:false, queue:[], expiryDone:{},
     sms:[{who:'Clinic officer',why:'Critical stock',st:'Draft',consent:'N/A'},{who:'Upazila officer',why:'Delayed delivery',st:'Sent',consent:'N/A'},{who:'Patient (optional)',why:'Follow-up reminder',st:'Draft',consent:'Required'}]
   };
@@ -150,8 +150,8 @@ function coverBars(rows){
   return `<div class="bars">${rows.map(x=>`<div class="bar"><span>Clinic ${x.c} · ${x.m==='para'?'Paracet.':x.m==='metf'?'Metformin':x.m==='zinc'?'Zinc':'ORS'}</span><span class="tr"><i style="width:${Math.min(100,days(x)/cap*100)}%;background:${days(x)<=7?'var(--red)':isAlert(x)?'var(--amber)':'var(--teal)'}"></i><em style="left:${threshold(x)/cap*100}%;background:var(--ink)"></em></span><b>${days(x)}d</b></div>`).join('')}</div><p class="note">Days of cover. Black mark: alert threshold (delivery lead time + ${BUFFER}-day buffer).</p>`;
 }
 
-const DEMAND=[['Jun',285,''],['Jul',300,''],['Aug',270,''],['Sep',330,'Spike'],['Oct',300,''],['Nov',315,'']];
-const EXPIRY=[{m:'ors',b:'ORS-009',c:'A',d:[2026,10,30],q:15},{m:'ors',b:'ORS-015',c:'A',d:[2027,0,21],q:25},{m:'para',b:'PCT-055',c:'C',d:[2027,1,15],q:120},{m:'zinc',b:'ZNC-031',c:'B',d:[2027,2,8],q:80}];
+const DEMAND=[['Jun',570,''],['Jul',600,''],['Aug',540,''],['Sep',660,'Spike'],['Oct',600,''],['Nov',630,'']];
+const EXPIRY=[{m:'ors',b:'ORS-009',c:'A',d:[2026,10,30],q:60},{m:'ors',b:'ORS-015',c:'A',d:[2027,0,21],q:100},{m:'para',b:'PCT-055',c:'C',d:[2027,1,15],q:1500},{m:'zinc',b:'ZNC-031',c:'B',d:[2027,2,8],q:80}];
 const left=e=>Math.round((Date.UTC(...e.d)-DEMO_DATE)/864e5);
 const dstr=e=>new Date(Date.UTC(...e.d)).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
 
@@ -185,7 +185,7 @@ V.demand=()=>{
   const total=DEMAND.reduce((s,d)=>s+d[1],0), avg=total/180;
   return ['Demand Estimation','Estimate future needs from actual medicine usage','Supervisor',
   kpis([['Reporting months',6],['Average use per day',Math.round(avg)],['Expected 30-day use',Math.round(avg*30)],['Method','Average']])+
-  `<div class="two">${card('Clinic A · ORS sachets used per month',`<div class="cols">${DEMAND.map(([m,u,e])=>`<div class="${e?'spike':''}"><b>${u}</b><i style="height:${u/340*100}%"></i>${m}${e?' ▲':''}</div>`).join('')}</div>`)}${card('Monthly record',table(['Month','Used','Exception'],DEMAND.slice(3).map(d=>[d[0],d[1],d[2]||'None'])))}</div>`+
+  `<div class="two">${card('Clinic A · ORS sachets used per month',`<div class="cols">${DEMAND.map(([m,u,e])=>`<div class="${e?'spike':''}"><b>${u}</b><i style="height:${u/680*100}%"></i>${m}${e?' ▲':''}</div>`).join('')}</div>`)}${card('Monthly record',table(['Month','Used','Exception'],DEMAND.slice(3).map(d=>[d[0],d[1],d[2]||'None'])))}</div>`+
   card('Estimate settings',checks(['Clinic A · ORS sachets','Recent consumption average','Check for days out of stock before using','Pilot estimate, not a clinical prediction'])+`<div class="act" style="margin-top:8px"><span id="est" class="note"></span>${btn('Calculate estimated need','estimate')}</div>`)];
 };
 V.restocking=()=>{
